@@ -1,0 +1,232 @@
+/* admin.css
+   Admin area styles for Rail Ticket Booking System
+   Place at: src/main/webapp/assets/css/admin.css
+   Depends on variables defined in style.css (:root)
+*/
+
+/* -------------------------
+   Base tweaks for admin area
+   ------------------------- */
+.admin-container {
+  max-width: 1200px;
+  margin: 1.25rem auto;
+  padding: 0 1rem;
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+/* Header area in admin pages */
+.admin-header {
+  display:flex;
+  gap:1rem;
+  align-items:center;
+  justify-content:space-between;
+  padding: .75rem 0;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+/* Small breadcrumb */
+.breadcrumb {
+  font-size: .9rem;
+  color: var(--muted);
+}
+.breadcrumb a { color: var(--brand); }
+
+/* -------------------------
+   Sidebar (optional) 
+   ------------------------- */
+.admin-sidebar {
+  width: 220px;
+  background: var(--card-bg);
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+  padding: .75rem;
+  height: calc(100vh - 4rem);
+  overflow: auto;
+  position: sticky;
+  top: 1rem;
+}
+
+.admin-sidebar .nav-link {
+  display:flex;
+  align-items:center;
+  gap:.75rem;
+  padding: .6rem .6rem;
+  border-radius: 6px;
+  color: #333;
+  margin-bottom: .25rem;
+  font-weight:600;
+}
+.admin-sidebar .nav-link:hover { background: var(--brand-50); color: var(--brand-600); text-decoration:none; }
+.admin-sidebar .nav-link.active { background: var(--brand); color:#fff; }
+
+/* -------------------------
+   Admin cards / KPI widgets
+   ------------------------- */
+.kpi-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.kpi {
+  background: linear-gradient(180deg, var(--glass), var(--card-bg));
+  border-radius: 10px;
+  padding: 1rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(0,0,0,0.03);
+}
+.kpi .value { font-size: 1.6rem; font-weight:800; color: var(--text); }
+.kpi .label { color: var(--muted); font-size:.87rem; }
+
+/* small sparkline placeholder */
+.sparkline { height:36px; width:100%; display:block; }
+
+/* -------------------------
+   Admin table refinements
+   ------------------------- */
+.admin-table {
+  width:100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: transparent;
+}
+.admin-table thead th {
+  background: rgba(0,0,0,0.03);
+  padding: .6rem .75rem;
+  font-weight:700;
+  font-size:.95rem;
+  color: var(--text);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.admin-table tbody td {
+  padding: .6rem .75rem;
+  border-bottom: 1px solid rgba(0,0,0,0.03);
+  vertical-align: middle;
+  font-size:.95rem;
+}
+.admin-table .row-actions { display:flex; gap:.4rem; justify-content:flex-end; }
+
+/* highlight recent rows */
+.admin-table tbody tr.recent { background: linear-gradient(90deg, rgba(13,110,253,0.03), transparent); }
+
+/* status chips */
+.status-chip {
+  display:inline-block;
+  padding:.3rem .5rem;
+  border-radius:999px;
+  font-weight:700;
+  font-size:.78rem;
+}
+.status-chip.scheduled { background: rgba(13,110,253,0.08); color: var(--brand-600); }
+.status-chip.confirmed { background: rgba(25,135,84,0.08); color: var(--success); }
+.status-chip.cancelled { background: rgba(220,53,69,0.07); color: var(--danger); }
+.status-chip.refunded { background: rgba(255,193,7,0.08); color: var(--warning); }
+
+/* row-level small text */
+.row-meta { font-size:.85rem; color: var(--muted); }
+
+/* -------------------------
+   Forms & filters
+   ------------------------- */
+.admin-filters {
+  display:flex;
+  gap:.5rem;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-bottom: .75rem;
+}
+.admin-filters .form-control {
+  padding: .45rem .6rem;
+  border-radius: 6px;
+  border:1px solid rgba(0,0,0,0.08);
+}
+
+/* small inline label */
+.filter-label { font-size:.85rem; color: var(--muted); margin-right:.35rem; }
+
+/* compact search input */
+.search-input {
+  display:flex;
+  gap:.4rem;
+  align-items:center;
+  border-radius: 8px;
+  padding: .25rem;
+  background: #fff;
+  border:1px solid rgba(0,0,0,0.04);
+}
+.search-input input { border: none; padding:.45rem .6rem; min-width: 220px; outline:none; }
+
+/* -------------------------
+   Forms: edit / add entity pages
+   ------------------------- */
+.admin-form {
+  background: var(--card-bg);
+  padding: 1rem;
+  border-radius:8px;
+  box-shadow: var(--shadow-sm);
+}
+.admin-form .form-row { gap: .75rem; }
+.form-help.inline { display:block; font-size:.85rem; color:var(--muted); margin-top:.25rem; }
+
+/* small footer note in forms */
+.form-note { font-size:.85rem; color:var(--muted); margin-top:.5rem; }
+
+/* -------------------------
+   Buttons specific to admin
+   ------------------------- */
+.admin-toolbar { display:flex; gap:.5rem; align-items:center; justify-content:flex-end; margin-bottom: .75rem; }
+.btn-ghost {
+  background: transparent;
+  border: 1px dashed rgba(0,0,0,0.06);
+  color: var(--text);
+  padding: .45rem .6rem;
+  border-radius:6px;
+}
+
+/* -------------------------
+   Confirmation / modal-like inline
+   ------------------------- */
+.confirm-inline {
+  display:flex;
+  gap:.5rem;
+  align-items:center;
+  background: rgba(0,0,0,0.02);
+  padding: .45rem;
+  border-radius:6px;
+}
+.confirm-inline .confirm-btn { background: var(--danger); color:#fff; padding:.35rem .5rem; border-radius:6px; }
+
+/* -------------------------
+   Small lists and legend
+   ------------------------- */
+.legend { display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; font-size:.9rem; color:var(--muted); }
+.legend .item { display:flex; gap:.4rem; align-items:center; }
+
+/* -------------------------
+   Responsive adjustments
+   ------------------------- */
+@media (max-width: 900px) {
+  .admin-sidebar { display:none; }
+  .admin-header { flex-direction:column; align-items:flex-start; gap:.5rem; }
+  .kpi-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+  .admin-table thead th { font-size:.85rem; }
+}
+
+/* -------------------------
+   Print tweaks for admin lists
+   ------------------------- */
+@media print {
+  .admin-sidebar, .admin-toolbar, .pagination, .btn { display:none !important; }
+  .admin-container { margin:0; padding:0; }
+}
+
+/* -------------------------
+   Tiny helpers
+   ------------------------- */
+.text-xs { font-size:.78rem; color:var(--muted); }
+.badge-mini { padding:.18rem .4rem; border-radius:6px; font-weight:700; font-size:.78rem; }
+
+/* -------------------------
+   End of admin.css
+   ------------------------- */

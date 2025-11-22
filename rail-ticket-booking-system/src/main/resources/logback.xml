@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- === Properties === -->
+    <!-- Change this if you want logs in a different folder -->
+    <property name="LOG_DIR" value="logs" />
+    <property name="APP_NAME" value="railway-app" />
+
+    <!-- total size cap for archived logs -->
+    <property name="TOTAL_SIZE_CAP" value="2GB" />
+    <property name="MAX_HISTORY" value="30" />
+    <property name="MAX_FILE_SIZE" value="20MB" />
+
+    <!-- === Console Appender === -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+            <charset>utf-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- === Rolling File Appender (time + size based) === -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_DIR}/${APP_NAME}.log</file>
+
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <!-- daily rollover with index when size reached -->
+            <fileNamePattern>${LOG_DIR}/${APP_NAME}.%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+
+            <!-- rollover when file reaches MAX_FILE_SIZE -->
+            <maxFileSize>${MAX_FILE_SIZE}</maxFileSize>
+
+            <!-- keep 30 days of logs -->
+            <maxHistory>${MAX_HISTORY}</maxHistory>
+
+            <!-- total size cap for all archives -->
+            <totalSizeCap>${TOTAL_SIZE_CAP}</totalSizeCap>
+
+            <!-- optional: clean history on start -->
+            <cleanHistoryOnStart>true</cleanHistoryOnStart>
+        </rollingPolicy>
+
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+            <charset>utf-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- Wrap FILE appender in AsyncAppender for non-blocking logging -->
+    <appender name="ASYNC_FILE" class="ch.qos.logback.classic.AsyncAppender">
+        <!-- queue size: tweak if needed -->
+        <queueSize>5000</queueSize>
+        <discardingThreshold>0</discardingThreshold>
+        <appender-ref ref="FILE" />
+    </appender>
+
+    <!-- === Logger levels === -->
+    <!-- Application package: DEBUG during development, set to INFO in production -->
+    <logger name="com.railwaybooking" level="DEBUG"/>
+
+    <!-- Third-party libraries: keep at INFO to reduce noise -->
+    <logger name="org.apache.http" level="INFO" />
+    <logger name="org.springframework" level="INFO" />
+    <logger name="com.zaxxer.hikari" level="INFO" />
+    <logger name="org.hibernate" level="INFO" />
+    <logger name="org.apache.catalina" level="INFO" />
+
+    <!-- SQL logging (turn on only for debugging) -->
+    <!-- <logger name="org.springframework.jdbc.core.JdbcTemplate" level="DEBUG" /> -->
+
+    <!-- === Root logger === -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="ASYNC_FILE" />
+    </root>
+
+</configuration>
